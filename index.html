@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .page-fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="container mx-auto p-4 max-w-7xl min-h-screen flex flex-col justify-center">
+
+        <!-- Login Section -->
+        <div id="login-section" class="bg-white p-8 rounded-xl shadow-lg max-w-md mx-auto">
+            <h1 class="text-3xl font-bold text-center text-gray-800 mb-2">Hospital Login</h1>
+            <p class="text-center text-gray-500 mb-8">Please enter your credentials to proceed.</p>
+            <form id="login-form">
+                <div class="mb-4">
+                    <label for="username" class="block text-gray-700 text-sm font-semibold mb-2">Username</label>
+                    <input type="text" id="username" name="username" class="w-full px-4 py-2 border rounded-lg text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g., admin" required>
+                </div>
+                <div class="mb-6">
+                    <label for="password" class="block text-gray-700 text-sm font-semibold mb-2">Password</label>
+                    <input type="password" id="password" name="password" class="w-full px-4 py-2 border rounded-lg text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700 transition duration-300 ease-in-out">
+                    Login
+                </button>
+            </form>
+        </div>
+
+        <!-- Main App Container (Initially Hidden) -->
+        <div id="main-app" class="hidden">
+            <!-- Dashboard Home Page -->
+            <div id="dashboard-home" class="page-fade-in">
+                <header class="mb-8">
+                    <h1 class="text-4xl font-bold text-center text-gray-800">Hospital Management Dashboard</h1>
+                    <p class="text-center text-gray-500 mt-2">Welcome, Admin! Select an option to continue.</p>
+                </header>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div id="reception-btn" class="cursor-pointer rounded-xl shadow-lg overflow-hidden group">
+                        <img src="https://placehold.co/600x400/a0aec0/ffffff?text=Reception" alt="Hospital Reception" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                         <p class="text-center font-semibold p-3 bg-white">Reception & Appointments</p>
+                    </div>
+                    <div id="ward-btn" class="cursor-pointer rounded-xl shadow-lg overflow-hidden group">
+                        <img src="https://placehold.co/600x400/718096/ffffff?text=Patient+Ward" alt="Patient Ward" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                         <p class="text-center font-semibold p-3 bg-white">Patient Ward</p>
+                    </div>
+                    <div id="op-room-btn" class="cursor-pointer rounded-xl shadow-lg overflow-hidden group">
+                        <img src="https://placehold.co/600x400/4a5568/ffffff?text=Operating+Room" alt="Operating Room" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                         <p class="text-center font-semibold p-3 bg-white">Services & Operations</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Patient Details Page -->
+            <div id="patient-page" class="hidden page-fade-in">
+                <button class="back-btn mb-6 bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-lg hover:bg-gray-300 transition">&larr; Back to Dashboard</button>
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">Patient Details</h2>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead class="bg-gray-50 border-b-2 border-gray-200">
+                                <tr>
+                                    <th class="p-3 text-sm font-semibold tracking-wide">ID</th>
+                                    <th class="p-3 text-sm font-semibold tracking-wide">Name</th>
+                                    <th class="p-3 text-sm font-semibold tracking-wide">Age</th>
+                                    <th class="p-3 text-sm font-semibold tracking-wide">Contact</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b"><td class="p-3 text-sm text-gray-700">P001</td><td class="p-3 text-sm text-gray-700 font-medium">Alice Johnson</td><td class="p-3 text-sm text-gray-700">34</td><td class="p-3 text-sm text-gray-700">555-0101</td></tr>
+                                <tr class="border-b bg-gray-50"><td class="p-3 text-sm text-gray-700">P002</td><td class="p-3 text-sm text-gray-700 font-medium">Robert Smith</td><td class="p-3 text-sm text-gray-700">45</td><td class="p-3 text-sm text-gray-700">555-0102</td></tr>
+                                <tr class="border-b"><td class="p-3 text-sm text-gray-700">P003</td><td class="p-3 text-sm text-gray-700 font-medium">Maria Garcia</td><td class="p-3 text-sm text-gray-700">29</td><td class="p-3 text-sm text-gray-700">555-0103</td></tr>
+                                <tr class="border-b bg-gray-50"><td class="p-3 text-sm text-gray-700">P004</td><td class="p-3 text-sm text-gray-700 font-medium">James Williams</td><td class="p-3 text-sm text-gray-700">52</td><td class="p-3 text-sm text-gray-700">555-0104</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appointment Page -->
+            <div id="appointment-page" class="hidden page-fade-in">
+                <button class="back-btn mb-6 bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-lg hover:bg-gray-300 transition">&larr; Back to Dashboard</button>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                     <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4">Book an Appointment</h2>
+                         <form>
+                            <div class="mb-4"><label for="patient-name" class="block text-gray-700 text-sm font-semibold mb-2">Patient Name</label><input type="text" id="patient-name" class="w-full px-4 py-2 border rounded-lg" required></div>
+                            <div class="mb-4"><label for="doctor-select" class="block text-gray-700 text-sm font-semibold mb-2">Select Doctor</label><select id="doctor-select" class="w-full px-4 py-2 border rounded-lg"><option>Dr. Emily White (Cardiology)</option><option>Dr. Michael Brown (Neurology)</option><option>Dr. Sarah Davis (Pediatrics)</option></select></div>
+                            <div class="mb-4"><label for="appt-date" class="block text-gray-700 text-sm font-semibold mb-2">Date</label><input type="date" id="appt-date" class="w-full px-4 py-2 border rounded-lg" required></div>
+                            <button type="submit" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700">Book Now</button>
+                         </form>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4">Doctor Availability</h2>
+                        <div class="overflow-x-auto">
+                           <table class="w-full text-left">
+                                <thead class="bg-gray-50 border-b-2 border-gray-200">
+                                    <tr><th class="p-3 text-sm font-semibold tracking-wide">Doctor</th><th class="p-3 text-sm font-semibold tracking-wide">Specialization</th><th class="p-3 text-sm font-semibold tracking-wide">Status</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b"><td class="p-3 text-sm font-medium">Dr. Emily White</td><td class="p-3">Cardiology</td><td><span class="bg-green-200 text-green-800 px-2 py-1 text-xs font-bold rounded-full">Available</span></td></tr>
+                                    <tr class="border-b bg-gray-50"><td class="p-3 text-sm font-medium">Dr. Michael Brown</td><td class="p-3">Neurology</td><td><span class="bg-red-200 text-red-800 px-2 py-1 text-xs font-bold rounded-full">Unavailable</span></td></tr>
+                                    <tr class="border-b"><td class="p-3 text-sm font-medium">Dr. Sarah Davis</td><td class="p-3">Pediatrics</td><td><span class="bg-green-200 text-green-800 px-2 py-1 text-xs font-bold rounded-full">Available</span></td></tr>
+                                    <tr class="border-b bg-gray-50"><td class="p-3 text-sm font-medium">Dr. David Miller</td><td class="p-3">Orthopedics</td><td><span class="bg-yellow-200 text-yellow-800 px-2 py-1 text-xs font-bold rounded-full">On Leave</span></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Services Page -->
+            <div id="services-page" class="hidden page-fade-in">
+                 <button class="back-btn mb-6 bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-lg hover:bg-gray-300 transition">&larr; Back to Dashboard</button>
+                 <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Hospital Services</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-gray-50 p-6 rounded-lg text-center"><h3 class="font-bold text-lg mb-2">MRI Scanning</h3><p class="text-sm text-gray-600">Advanced magnetic resonance imaging for detailed internal body scans.</p></div>
+                        <div class="bg-gray-50 p-6 rounded-lg text-center"><h3 class="font-bold text-lg mb-2">Blood Testing</h3><p class="text-sm text-gray-600">Comprehensive lab tests for accurate diagnosis and health monitoring.</p></div>
+                        <div class="bg-gray-50 p-6 rounded-lg text-center"><h3 class="font-bold text-lg mb-2">CT Scanning</h3><p class="text-sm text-gray-600">Detailed cross-sectional images using computed tomography.</p></div>
+                        <div class="bg-gray-50 p-6 rounded-lg text-center"><h3 class="font-bold text-lg mb-2">Full Body Checkup</h3><p class="text-sm text-gray-600">Complete health screening packages for preventative care.</p></div>
+                        <div class="bg-gray-50 p-6 rounded-lg text-center"><h3 class="font-bold text-lg mb-2">Surgical Operations</h3><p class="text-sm text-gray-600">State-of-the-art theaters for a wide range of surgical procedures.</p></div>
+                        <div class="bg-gray-50 p-6 rounded-lg text-center"><h3 class="font-bold text-lg mb-2">Emergency Care</h3><p class="text-sm text-gray-600">24/7 emergency services for immediate medical attention.</p></div>
+                    </div>
+                 </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById('login-form');
+        const loginSection = document.getElementById('login-section');
+        const mainApp = document.getElementById('main-app');
+        
+        const pages = {
+            home: document.getElementById('dashboard-home'),
+            patients: document.getElementById('patient-page'),
+            appointments: document.getElementById('appointment-page'),
+            services: document.getElementById('services-page')
+        };
+
+        const navButtons = {
+            reception: document.getElementById('reception-btn'),
+            ward: document.getElementById('ward-btn'),
+            opRoom: document.getElementById('op-room-btn'),
+            back: document.querySelectorAll('.back-btn')
+        };
+
+        // --- Simple Login Simulation ---
+        loginForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            loginSection.classList.add('hidden');
+            mainApp.classList.remove('hidden');
+            showPage('home'); // Show the main dashboard after login
+        });
+
+        // --- Navigation Logic ---
+        function showPage(pageKey) {
+            Object.values(pages).forEach(page => page.classList.add('hidden'));
+            if (pages[pageKey]) {
+                pages[pageKey].classList.remove('hidden');
+            }
+        }
+
+        navButtons.reception.addEventListener('click', () => showPage('appointments'));
+        navButtons.ward.addEventListener('click', () => showPage('patients'));
+        navButtons.opRoom.addEventListener('click', () => showPage('services'));
+        navButtons.back.forEach(btn => {
+            btn.addEventListener('click', () => showPage('home'));
+        });
+
+    </script>
+</body>
+</html>
+
